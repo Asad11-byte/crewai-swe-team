@@ -1,0 +1,28 @@
+# IMPORTANT: crewai requires Python >=3.10 and <3.14.
+# If `pip install` only offers you ancient crewai versions (0.x below 0.12),
+# your interpreter is outside that range (commonly: too new, e.g. 3.14+).
+# Check with: python --version
+# If needed, install Python 3.11, 3.12, or 3.13 and recreate the venv with it.
+#
+# NOTE: we intentionally do NOT depend on `crewai-tools`. That package
+# unconditionally pulls in beautifulsoup4, PyMuPDF, python-docx, pytube,
+# tiktoken, and youtube-transcript-api for tools we don't use (YouTube
+# search, PDF/DOCX search, website scraping, ...). We only need basic
+# file read/write/list, which we implement ourselves in app/tools.py.
+# `crewai` core still pulls in chromadb/tokenizers/etc. for its built-in
+# agent memory feature -- that one is unavoidable, it's a direct dependency
+# of crewai itself, not something we can opt out of via pip.
+
+# NOTE: crewai's LLM class only talks natively to a shortlist of providers
+# (openai, anthropic, gemini, bedrock, ollama, cerebras, ...). Groq is NOT
+# on that native list, so crewai falls back to LiteLLM for it -- and
+# LiteLLM is not installed by default. Without it you'll hit:
+#   "ImportError: Unable to initialize LLM with model 'groq/...'"
+# litellm is what makes `llm="groq/llama-3.3-70b-versatile"` work in app/agents.py.
+
+fastapi==0.115.0
+uvicorn[standard]>=0.31.1,<1
+crewai==1.15.16
+litellm>=1.90.0,<2
+python-dotenv>=1.2.2,<2
+pydantic>=2.11.9,<2.13
